@@ -1,5 +1,7 @@
-FROM golang:1.19-alpine as builder
-ENV GO111MODULE=on
+FROM golang:1.25-alpine as builder
+
+ARG GOARCH=amd64
+
 RUN apk update && \
     apk add upx
 
@@ -9,7 +11,7 @@ COPY go.sum /build
 RUN go mod download
 
 COPY . /build
-RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o="ktunnel" && \
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=${GOARCH} go build -ldflags="-s -w" -o="ktunnel" && \
     upx ktunnel
 
 FROM scratch
