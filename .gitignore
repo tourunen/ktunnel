@@ -2,6 +2,7 @@
 .*/.*/.idea
 .*/.*/.pyenv
 .DS_Store
+.vscode/
 examples/pycharm-remote-debugging-on-k8s/.idea/
 examples/pycharm-remote-debugging-on-k8s/.pyenv/
 releases/
